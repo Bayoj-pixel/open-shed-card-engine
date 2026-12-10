@@ -18,6 +18,7 @@ When('I request the {string} scripted response', async function (choice) {
 });
 Then('the Coach status should be {string}', async function (expected) {
   assert.equal(await this.page.locator('#status').textContent(), expected);
+  assert.equal(await this.page.locator('#status').isVisible(), true);
 });
 Then('the recommended card should be {string}', async function (expected) {
   assert.equal(await this.page.locator('#card').textContent(), expected);
